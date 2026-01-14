@@ -148,3 +148,21 @@ products.forEach(product => {
   `;
   productContainer.innerHTML += productHTML;
 });
+
+// Fungerande knapp som räknar uppåt och nedåt
+let count = 0;
+const countE1 = document.querySelector('#count');
+const plusBtn = document.querySelector('#plus');
+const minusBtn = document.querySelector('#minus');
+
+plusBtn.addEventListener('click', () => {
+  count++;
+  countE1.textContent = count;
+});
+
+minusBtn.addEventListener('click', () => {
+  if (count > 0) {
+    count--;
+    countE1.textContent = count;
+  }
+});
