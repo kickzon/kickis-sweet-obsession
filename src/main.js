@@ -1,12 +1,5 @@
 import './style.css';
 
-const clickMeBtn = document.querySelector('#clickMe');
-clickMeBtn.addEventListener('click', helloWorld);
-
-function helloWorld() {
-  alert('Hej Världen!');
-}
-
 /********************* Tarte **************************/
 const products = [
   {
@@ -15,7 +8,7 @@ const products = [
     price: 79, 
     rating: 4.0,
     category: "Tarte",
-    image: "src/tarte_au_chocolat.jpg"
+    img: "src/img/tarte_au_chocolat.jpg"
   },
   {
     id: 2,
@@ -23,7 +16,7 @@ const products = [
     price: 99,
     rating: 5.0,
     category: "Tarte",
-    image: "src/img/lemon_meringue_tart.jpg"
+    image: "src/img/lemon_meringue_tarte.jpg"
   },
   {
     id: 3,
@@ -31,7 +24,7 @@ const products = [
     price: 95,
     rating: 4.8,
     category: "Tarte",
-    image: "images/bottle1.jpg"
+    image: ""
   },
 
 /****************** Bakelser *************************/
@@ -42,7 +35,7 @@ const products = [
     price: 69, 
     rating: 4.0,
     category: "Bakelser",
-    image: "images/shoes1.jpg"
+    image: ""
   },
   {
     id: 5,
@@ -50,7 +43,7 @@ const products = [
     price: 59,
     rating: 4.0,
     category: "Bakelser",
-    image: "images/shirt1.jpg"
+    image: ""
   },
   {
     id: 6,
@@ -58,7 +51,7 @@ const products = [
     price: 59,
     rating: 4.8,
     category: "Bakelser",
-    image: "images/bottle1.jpg"
+    image: ""
   },
 
   /**************** TÅRTA *****************************/
@@ -69,7 +62,7 @@ const products = [
     price: 89, 
     rating: 4.0,
     category: "Tårta",
-    image: "images/shoes1.jpg"
+    image: ""
   },
   {
     id: 8,
@@ -77,7 +70,7 @@ const products = [
     price: 79,
     rating: 2.0,
     category: "Tårta",
-    image: "images/shirt1.jpg"
+    image: ""
   },
   {
     id: 9,
@@ -85,7 +78,7 @@ const products = [
     price: 95,
     rating: 3.0,
     category: "Tårta",
-    image: "images/bottle1.jpg"
+    image: ""
   },
 
   /******************** DRYCK *********************/
@@ -96,7 +89,7 @@ const products = [
     price: 79, 
     rating: 3.0,
     category: "Dryck",
-    image: "images/shoes1.jpg"
+    image: ""
   },
   {
     id: 11,
@@ -104,7 +97,7 @@ const products = [
     price: 89,
     rating: 4.0,
     category: "Dryck",
-    image: "images/shirt1.jpg"
+    image: ""
   },
   {
     id: 13,
@@ -112,7 +105,7 @@ const products = [
     price: 69,
     rating: 5.0,
     category: "Dryck",
-    image: "images/shirt1.jpg"
+    image: ""
   },
   {
     id: 14,
@@ -120,7 +113,7 @@ const products = [
     price: 59,
     rating: 3.0,
     category: "Dryck",
-    image: "images/bottle1.jpg"
+    image: ""
   },
   {
     id: 12,
@@ -128,23 +121,27 @@ const products = [
     price: 49,
     rating: 5.0,
     category: "Drinks",
-    image: "images/bottle1.jpg"
+    image: ""
   }
 
 ];
 
-const productContainer = document.getElementById("product-container");
+const productContainer = document.querySelector("#product-container");
 
 products.forEach(product => {
   const productHTML = `
-    <div class="product-card">
+    <article class="product-card">
       <img src="${product.image}" alt="${product.name}">
       <h3>${product.name}</h3>
       <p>Pris: ${product.price} kr</p>
       <p>Betyg: ${product.rating} ⭐</p>
       <p>Kategori: ${product.category}</p>
-      <button>Lägg i kundvagn</button>
-    </div>
+      <div id="product-container" class="cart-counter">
+        <button id="minus">-</button>
+        <span id="count">0</span>
+        <button id="plus">+</button>
+        </div>
+    </article>
   `;
   productContainer.innerHTML += productHTML;
 });
@@ -166,3 +163,64 @@ minusBtn.addEventListener('click', () => {
     countE1.textContent = count;
   }
 });
+
+// Filtrering
+let filteredProducts = Array.from(products);
+
+const tartBtn = document.querySelector('#tartBtn');
+const pastoriesBtn = document.querySelector('#pastoriesBtn');
+const cakeBtn = document.querySelector('#cakeBtn');
+const drinksBtn = document.querySelector('#drinksBtn');
+const showAllBtn = document.querySelector('#showAllBtn');
+
+tartBtn.addEventListener('click', filterProductsByTart);
+pastoriesBtn.addEventListener('click', filterProductsByPastories);
+cakeBtn.addEventListener('click', filterProductsByCake);
+drinksBtn.addEventListener('click', filterProductsByDrinks);
+showAllBtn.addEventListener('click', showAllProducts);
+
+// Sortering
+
+let sortProducts = Array.from(products)
+const product = document.querySelector('#products-container')
+
+const sortByNameBtn = document.querySelector('#sortByNameBtn');
+sortByNameBtn.addEventListener('click', sortByName);
+
+function sortByName() {
+  filteredProducts.sort((product1, product2) => {
+    const product1Name = product1.name.toUpperCase();
+    const product2Name = product2.name.toUpperCase();
+
+    if (product1Name < product2Name) {
+      return -1;
+    }
+    if (product1Name > product2Name) {
+      return 1;
+    }
+
+    return 0;
+  });
+
+}
+
+// Funktioner
+function showAllProducts() {
+  filteredProducts = Array.from(products);
+}
+
+function filterProductsByTart() {
+  filteredProducts = products.filter((product) => product.category === 'Tarte');
+}
+
+function filterProductsByPastories() {
+  filteredProducts = products.filter((product) => product.category === 'Bakelser');
+}
+
+function filterProductsByCake() {
+  filteredProducts = products.filter((product) => product.category === 'Tårta');
+}
+
+function filterProductsByDrinks() {
+  filteredProducts = products.filter((product) => product.category === 'Dryck');
+}

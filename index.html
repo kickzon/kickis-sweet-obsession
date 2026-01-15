@@ -1,13 +1,19 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="sv">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍩</text></svg>"
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik+Gemstones&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik+Gemstones&display=swap"
+      rel="stylesheet"
+    />
     <title>FED25D | Inlämningsuppgift 1</title>
   </head>
   <body>
@@ -16,19 +22,32 @@
     </header>
 
     <main>
-      <button id="clickMe">Klicka på mig</button>
+      <div>
+        Filtrera:
+        <button id="tartBtn">Tarte</button>
+        <button id="pastoriesBtn">Bakelser</button>
+        <button id="cakeBtn">Tårta</button>
+        <button id="drinksBtn">Dryck</button>
+        <button id="showAllBtn">Visa alla</button>
+      </div>
 
-      <div id="product-container">
+      <div>
+        Sortera:
+        <button id="sortByNameBtn">Namn A - Z</button>
+        <button id="sortByPriceBtn">Pris (Lång - Högt)</button>
+        <button id="sortByRatingBtn">Betyg (Högt - Lågt)</button>
+        <button id="sortByCategoryBtn">Kategori (A - Z)</button>
+        <button id="showAllBtn">Visa alla</button>
+      </div>
+
+      <div id="product-container" class="cart-counter">
         <button id="minus">-</button>
         <span id="count">0</span>
         <button id="plus">+</button>
       </div>
-      
     </main>
-    
-    <footer>
-      footer
-    </footer>
+
+    <footer>footer</footer>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
