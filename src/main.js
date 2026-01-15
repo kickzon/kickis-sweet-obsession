@@ -3,15 +3,13 @@ import './style.css';
 /********************* Tarte **************************/
 const products = [
   {
-    id: 1,
     name: "Tarte au chocolat",
     price: 79, 
     rating: 4.0,
     category: "Tarte",
-    img: "src/img/tarte_au_chocolat.jpg"
+    img: "tarte_au_chocolat.jpg"
   },
   {
-    id: 2,
     name: "Lemon meringue tarte",
     price: 99,
     rating: 5.0,
@@ -19,7 +17,6 @@ const products = [
     image: "src/img/lemon_meringue_tarte.jpg"
   },
   {
-    id: 3,
     name: "Hallon- och pistagetartelette",
     price: 95,
     rating: 4.8,
@@ -30,7 +27,6 @@ const products = [
 /****************** Bakelser *************************/
 
   {
-    id: 4,
     name: "Choux au Craquellin",
     price: 69, 
     rating: 4.0,
@@ -38,7 +34,6 @@ const products = [
     image: ""
   },
   {
-    id: 5,
     name: "Cream Horn",
     price: 59,
     rating: 4.0,
@@ -46,7 +41,6 @@ const products = [
     image: ""
   },
   {
-    id: 6,
     name: "Canelé de Bordeaux",
     price: 59,
     rating: 4.8,
@@ -57,7 +51,6 @@ const products = [
   /**************** TÅRTA *****************************/
 
   {
-    id: 7,
     name: "Bär Cheesecake",
     price: 89, 
     rating: 4.0,
@@ -65,7 +58,6 @@ const products = [
     image: ""
   },
   {
-    id: 8,
     name: "Cheesecake med hallon sås",
     price: 79,
     rating: 2.0,
@@ -73,7 +65,6 @@ const products = [
     image: ""
   },
   {
-    id: 9,
     name: "Mörk chokladfudgetårta",
     price: 95,
     rating: 3.0,
@@ -84,7 +75,6 @@ const products = [
   /******************** DRYCK *********************/
 
   {
-    id: 10,
     name: "Americano",
     price: 79, 
     rating: 3.0,
@@ -92,7 +82,6 @@ const products = [
     image: ""
   },
   {
-    id: 11,
     name: "Capuccino",
     price: 89,
     rating: 4.0,
@@ -100,7 +89,6 @@ const products = [
     image: ""
   },
   {
-    id: 13,
     name: "Espresso",
     price: 69,
     rating: 5.0,
@@ -108,7 +96,6 @@ const products = [
     image: ""
   },
   {
-    id: 14,
     name: "Tea",
     price: 59,
     rating: 3.0,
@@ -116,7 +103,6 @@ const products = [
     image: ""
   },
   {
-    id: 12,
     name: "Pink Lemonade",
     price: 49,
     rating: 5.0,
@@ -131,7 +117,7 @@ const productContainer = document.querySelector("#product-container");
 products.forEach(product => {
   const productHTML = `
     <article class="product-card">
-      <img src="${product.image}" alt="${product.name}">
+      <img src="img/${product.image}" alt="${product.name}">
       <h3>${product.name}</h3>
       <p>Pris: ${product.price} kr</p>
       <p>Betyg: ${product.rating} ⭐</p>

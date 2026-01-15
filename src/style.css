@@ -43,6 +43,7 @@ button {
 #product-container {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  align-items: center;
 }
 
 @media (max-width: 720px) {
@@ -55,7 +56,6 @@ button {
   .cart-counter button {
     display: flex;
     flex-direction: row;
-    justify-content: ;
   }
 }
 
