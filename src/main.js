@@ -1,4 +1,4 @@
-/*import './style.css';*/
+import './style.css';
 
 /************************************* PRODUKTER *********************************/
 
@@ -16,14 +16,14 @@ const products = [
     price: 99,
     rating: 5.0,
     category: "Tarte",
-    img: "/img/lemon_meringue_tarte.jpg",
+    img: "img/lemon_meringue_tarte.jpg",
   },
   {
     name: "Hallon- och pistagetartelette",
     price: 95,
     rating: 4.8,
     category: "Tarte",
-    image: ""
+    img: "img/hallon_pistagetartelette.jpg"
   },
 
 /****************** Bakelser *************************/
