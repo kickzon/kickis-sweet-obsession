@@ -17,7 +17,6 @@ header {
 }
 
 div {
-  border: 3px solid black;
   flex-direction: row;
   margin: 20px;
   
@@ -40,14 +39,28 @@ button {
   cursor: pointer;
 }
 
-#product-container {
+#products {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   align-items: center;
 }
 
+img {
+  width: 12%;
+  height: auto;
+  margin-top: 2rem;
+}
+
+article {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid black;
+  align-items: center;
+
+}
+
 @media (max-width: 720px) {
-  #product-container {
+  #products {
     display: flex;
     flex-direction: column;
     align-items: center;

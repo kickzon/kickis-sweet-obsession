@@ -1,4 +1,6 @@
-import './style.css';
+/*import './style.css';*/
+
+/************************************* PRODUKTER *********************************/
 
 /********************* Tarte **************************/
 const products = [
@@ -7,14 +9,14 @@ const products = [
     price: 79, 
     rating: 4.0,
     category: "Tarte",
-    img: "tarte_au_chocolat.jpg"
+    img: "img/tarte_au_chocolat.jpg",
   },
   {
     name: "Lemon meringue tarte",
     price: 99,
     rating: 5.0,
     category: "Tarte",
-    image: "src/img/lemon_meringue_tarte.jpg"
+    img: "/img/lemon_meringue_tarte.jpg",
   },
   {
     name: "Hallon- och pistagetartelette",
@@ -30,22 +32,22 @@ const products = [
     name: "Choux au Craquellin",
     price: 69, 
     rating: 4.0,
-    category: "Bakelser",
-    image: ""
+    category: "Pastories",
+    img: ""
   },
   {
     name: "Cream Horn",
     price: 59,
     rating: 4.0,
-    category: "Bakelser",
-    image: ""
+    category: "Pastories",
+    img: ""
   },
   {
     name: "Canelé de Bordeaux",
     price: 59,
     rating: 4.8,
-    category: "Bakelser",
-    image: ""
+    category: "Pastories",
+    img: ""
   },
 
   /**************** TÅRTA *****************************/
@@ -54,22 +56,22 @@ const products = [
     name: "Bär Cheesecake",
     price: 89, 
     rating: 4.0,
-    category: "Tårta",
-    image: ""
+    category: "Cake",
+    img: ""
   },
   {
     name: "Cheesecake med hallon sås",
     price: 79,
     rating: 2.0,
-    category: "Tårta",
-    image: ""
+    category: "Cake",
+    img: ""
   },
   {
     name: "Mörk chokladfudgetårta",
     price: 95,
     rating: 3.0,
-    category: "Tårta",
-    image: ""
+    category: "Cake",
+    img: ""
   },
 
   /******************** DRYCK *********************/
@@ -78,135 +80,159 @@ const products = [
     name: "Americano",
     price: 79, 
     rating: 3.0,
-    category: "Dryck",
-    image: ""
+    category: "Drinks",
+    img: ""
   },
   {
     name: "Capuccino",
     price: 89,
     rating: 4.0,
-    category: "Dryck",
-    image: ""
+    category: "Drinks",
+    img: ""
   },
   {
     name: "Espresso",
     price: 69,
     rating: 5.0,
-    category: "Dryck",
-    image: ""
+    category: "Drinks",
+    img: ""
   },
   {
     name: "Tea",
     price: 59,
     rating: 3.0,
-    category: "Dryck",
-    image: ""
+    category: "Drinks",
+    img: ""
   },
   {
     name: "Pink Lemonade",
     price: 49,
     rating: 5.0,
     category: "Drinks",
-    image: ""
-  }
-
+    img: ""
+  },
 ];
 
-const productContainer = document.querySelector("#product-container");
-
-products.forEach(product => {
-  const productHTML = `
-    <article class="product-card">
-      <img src="img/${product.image}" alt="${product.name}">
-      <h3>${product.name}</h3>
-      <p>Pris: ${product.price} kr</p>
-      <p>Betyg: ${product.rating} ⭐</p>
-      <p>Kategori: ${product.category}</p>
-      <div id="product-container" class="cart-counter">
-        <button id="minus">-</button>
-        <span id="count">0</span>
-        <button id="plus">+</button>
-        </div>
-    </article>
-  `;
-  productContainer.innerHTML += productHTML;
-});
-
-// Fungerande knapp som räknar uppåt och nedåt
-let count = 0;
-const countE1 = document.querySelector('#count');
-const plusBtn = document.querySelector('#plus');
-const minusBtn = document.querySelector('#minus');
-
-plusBtn.addEventListener('click', () => {
-  count++;
-  countE1.textContent = count;
-});
-
-minusBtn.addEventListener('click', () => {
-  if (count > 0) {
-    count--;
-    countE1.textContent = count;
-  }
-});
-
-// Filtrering
 let filteredProducts = Array.from(products);
+const productsListing = document.querySelector('#products');
 
-const tartBtn = document.querySelector('#tartBtn');
+/****************************** Filter **********************************/
+
+const tarteBtn = document.querySelector('#tarteBtn');
+tarteBtn.addEventListener('click', filterProductsByTarte);
+function filterProductsByTarte() {
+    filteredProducts = products.filter((product) => product.category === 'Tarte');
+    printProducts();
+}
+
 const pastoriesBtn = document.querySelector('#pastoriesBtn');
-const cakeBtn = document.querySelector('#cakeBtn');
-const drinksBtn = document.querySelector('#drinksBtn');
-const showAllBtn = document.querySelector('#showAllBtn');
-
-tartBtn.addEventListener('click', filterProductsByTart);
 pastoriesBtn.addEventListener('click', filterProductsByPastories);
+function filterProductsByPastories() {
+    filteredProducts = products.filter((product) => product.category === 'Pastories');
+    printProducts();
+}
+
+const cakeBtn = document.querySelector('#cakeBtn');
 cakeBtn.addEventListener('click', filterProductsByCake);
+function filterProductsByCake() {
+    filteredProducts = products.filter((product) => product.category === 'Cake');
+    printProducts();
+}
+
+const drinksBtn = document.querySelector('#drinksBtn');
 drinksBtn.addEventListener('click', filterProductsByDrinks);
+function filterProductsByDrinks() {
+    filteredProducts = products.filter((product) => product.category === 'Drinks');
+    printProducts();
+}
+
+const showAllBtn = document.querySelector('#showAllBtn');
 showAllBtn.addEventListener('click', showAllProducts);
+function showAllProducts() {
+    filteredProducts = Array.from(products);
+    printProducts();
+}
 
-// Sortering
-
-let sortProducts = Array.from(products)
-const product = document.querySelector('#products-container')
+/************************************** SORTERA **************************/
 
 const sortByNameBtn = document.querySelector('#sortByNameBtn');
 sortByNameBtn.addEventListener('click', sortByName);
-
 function sortByName() {
-  filteredProducts.sort((product1, product2) => {
-    const product1Name = product1.name.toUpperCase();
-    const product2Name = product2.name.toUpperCase();
+    filteredProducts.sort((product1, product2) => {
+        const product1Name = product1.name.toUpperCase();
+        const product2Name = product2.name.toUpperCase();
+        if (product1Name < product2Name) {
+            return -1;
+        }
+        if (product1Name > product2Name) {
+            return 1;
+        }
 
-    if (product1Name < product2Name) {
-      return -1;
+        return 0;
+    });
+
+    printProducts();
+}
+
+const sortByPriceBtn = document.querySelector('#sortByPriceBtn');
+sortByPriceBtn.addEventListener('click', sortByPrice);
+function sortByPrice() {
+    filteredProducts.sort((product1, product2) => product1.price > product2.price);
+    printProducts();
+}
+
+const showAllSortBtn = document.querySelector('#showAllSortBtn');
+showAllSortBtn.addEventListener('click', showAllSortProducts);
+function showAllSortProducts() {
+    filteredProducts = Array.from(products);
+    printProducts();
+}
+
+const sortByRatingBtn = document.querySelector('#sortByRatingBtn');
+sortByRatingBtn.addEventListener('click', sortByRating);
+function sortByRating() {
+    filteredProducts.sort((product1, product2) => product1.rating < product2.rating);
+    printProducts();
+}
+
+const sortByCategoryBtn = document.querySelector('#sortByCategoryBtn');
+sortByCategoryBtn.addEventListener('click', sortByCategory);
+function sortByCategory() {
+    filteredProducts.sort((product1, product2) => {
+        const product1Category = product1.category.toUpperCase();
+        const product2Category = product2.category.toUpperCase();
+        if (product1Category < product2Category) {
+            return -1;
+        }
+        if (product1Category > product2Category) {
+            return 1;
+        }
+
+        return 0;
+    });
+
+    printProducts();
+}
+
+function printProducts() {
+    productsListing.innerHTML = '';
+    for (let i = 0; i < filteredProducts.length; i++) {
+        const currentProduct = filteredProducts[i];
+
+        const html = `
+            <article>
+                <img src="${currentProduct.img}" alt="">
+                <h3>${currentProduct.name}</h3>
+                <div class="metadata">
+                    <p>Pris: ${currentProduct.price} kr</p>
+                    <p>Betyg: ${currentProduct.rating} ⭐</p>
+                </div>
+                <p>${currentProduct.category}</p>
+            </article>
+            `;
+
+            productsListing.innerHTML += html;
     }
-    if (product1Name > product2Name) {
-      return 1;
-    }
-
-    return 0;
-  });
-
 }
 
-// Funktioner
-function showAllProducts() {
-  filteredProducts = Array.from(products);
-}
-
-function filterProductsByTart() {
-  filteredProducts = products.filter((product) => product.category === 'Tarte');
-}
-
-function filterProductsByPastories() {
-  filteredProducts = products.filter((product) => product.category === 'Bakelser');
-}
-
-function filterProductsByCake() {
-  filteredProducts = products.filter((product) => product.category === 'Tårta');
-}
-
-function filterProductsByDrinks() {
-  filteredProducts = products.filter((product) => product.category === 'Dryck');
-}
+printProducts();
