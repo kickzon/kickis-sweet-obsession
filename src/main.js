@@ -9,7 +9,7 @@ const products = [
     price: 79, 
     rating: 4.0,
     category: "Tarte",
-    img: "img/tarte_au_chocolat.jpg",
+    img: "./img/tarte_au_chocolat.jpg",
   },
   {
     name: "Lemon meringue tarte",
@@ -24,6 +24,27 @@ const products = [
     rating: 4.8,
     category: "Tarte",
     img: "img/hallon_pistagetartelette.jpg"
+  },
+  {
+    name: "Pistagetartelette Royal",
+    price: 95, 
+    rating: 4.0,
+    category: "Tarte",
+    img: "",
+  },
+  {
+    name: "Vaniljtartelette",
+    price: 85,
+    rating: 3.0,
+    category: "Tarte",
+    img: "",
+  },
+  {
+    name: "Gyllenbakad Äppeltartelette",
+    price: 89,
+    rating: 4.7,
+    category: "Tarte",
+    img: ""
   },
 
 /****************** Bakelser *************************/
@@ -45,6 +66,27 @@ const products = [
   {
     name: "Canelé de Bordeaux",
     price: 59,
+    rating: 4.8,
+    category: "Pastories",
+    img: ""
+  },
+  {
+    name: "Frasig Vaniljdröm",
+    price: 59, 
+    rating: 3.7,
+    category: "Pastories",
+    img: ""
+  },
+  {
+    name: "Bärdröm Èclair",
+    price: 69,
+    rating: 4.0,
+    category: "Pastories",
+    img: ""
+  },
+  {
+    name: "Rosa Pärla",
+    price: 65,
     rating: 4.8,
     category: "Pastories",
     img: ""
@@ -73,6 +115,27 @@ const products = [
     category: "Cake",
     img: ""
   },
+  {
+    name: "Silkeslen Gräddrulle",
+    price: 49, 
+    rating: 3.8,
+    category: "Cake",
+    img: ""
+  },
+  {
+    name: "Mangolyx",
+    price: 79,
+    rating: 4.1,
+    category: "Cake",
+    img: ""
+  },
+  {
+    name: "Blåbärsdröm Deluxe",
+    price: 75,
+    rating: 3.7,
+    category: "Cake",
+    img: ""
+  },
 
   /******************** DRYCK *********************/
 
@@ -81,7 +144,7 @@ const products = [
     price: 79, 
     rating: 3.0,
     category: "Drinks",
-    img: ""
+    img: "img/americano.svg",
   },
   {
     name: "Capuccino",
@@ -102,11 +165,18 @@ const products = [
     price: 59,
     rating: 3.0,
     category: "Drinks",
-    img: ""
+    img: "img/tea.jpg"
   },
   {
     name: "Pink Lemonade",
     price: 49,
+    rating: 5.0,
+    category: "Drinks",
+    img: ""
+  },
+  {
+    name: "Vatten",
+    price: 10,
     rating: 5.0,
     category: "Drinks",
     img: ""
