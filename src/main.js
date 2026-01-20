@@ -1,7 +1,7 @@
 import './style.css';
 import products from './products.mjs';
 
-
+const cart = [];
 let filteredProducts = Array.from(products);
 const productsListing = document.querySelector('#products');
 
@@ -103,36 +103,15 @@ function sortByCategory() {
     printProducts();
 }
 
-// Plus minus knappar
-function addQuantityListeners() {
-  const plusButtons = document.querySelector('.plus');
-  const minusButtons = document.querySelector('.minus');
-
-  plusButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const index = btn.dataset.index;
-      filteredProducts[index].quantity++;
-      printProducts();
-    });
-  });
-
-  minusButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const index = btn.dataset.index;
-      if (filteredProducts[index].quantity > 0) {
-        filteredProducts[index].quantity--;
-        printProducts();
-      }
-    });
-  });
-}
-
 function printProducts() {
     productsListing.innerHTML = '';
+
+    let html = '';
+
     for (let i = 0; i < filteredProducts.length; i++) {
         const currentProduct = filteredProducts[i];
 
-        const html = `
+         html += `
             <article>
                 <img src="${currentProduct.img}" alt="">
                 <h3>${currentProduct.name}</h3>
@@ -141,16 +120,62 @@ function printProducts() {
                     <p>Betyg: ${currentProduct.rating} ⭐</p>
                 </div>
                 <p>${currentProduct.category}</p>
-                <div class="quantity-controls"></div>
                   <button class="minusBtn" data-id="${currentProduct.id}">-</button>
-                  <span class="count">${currentProduct.quantity}</span>
+                  <input type="number" id="amount-${currentProduct.id}" disabled>
                   <button class="plusBtn" data-id="${currentProduct.id}">+</button>
-                </div>
             </article>
             `;
-
-            productsListing.innerHTML += html;
     }
-}
+        
+    productsListing.innerHTML = html;
+
+    const plusBtn = document.querySelectorAll('#products button.plusBtn');
+    plusBtn.forEach((btn) => {
+      btn.addEventListener('click', addProductToCart);
+     });
+
+        const minusBtn = document.querySelectorAll('#products button.minusbtn');
+        minusBtn.forEach((btn) => {
+          btn.addEventListener('click', increaseProductCount);
+        });
+
+        function increaseProductCount(e) {
+          const clickedBtnId = e.target.dataset.id;
+          const input = document.querySelector(`#amount-${clickedBtnId}`);
+          input.value = Number(input.value) + 1;
+        }
+
+        function addProductToCart(e) {
+          const clickedBtnId = Number(e.target.dataset.id);
+
+          const product = products.find(product => product.id === clickedBtnId);
+
+          if (product === undefined) {
+            return;
+          }
+
+          const index = cart.findIndex(product => product.id === clickedBtnId);
+          if (index === -1) {
+            product.amount = 1;
+            cart.push(product);
+          } else {
+            product.amount += 1;
+          }
+
+          printCart();
+        }
+
+        const cartSection = document.querySelector('#cart');
+        function printCart() {
+          cartSection.innerHTML = '';
+
+          for (let i = 0; i < cartSection.length; i++) {
+            cartSection.innerHTML += `
+              <p>${cart[i].name}: ${cart[i].amount} st</p>
+            `;
+          }
+        }
+      }
+    
 
 printProducts();
