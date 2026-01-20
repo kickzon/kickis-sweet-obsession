@@ -17,7 +17,7 @@ const products = [
     price: 99,
     rating: 5.0,
     category: "Tarte",
-    img: "img/lemon_meringue_tarte.jpg",
+    img: "img/lemon_meringue_tart.jpg",
     quantity: 0
   },
   {
