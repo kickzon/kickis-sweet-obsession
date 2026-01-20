@@ -142,9 +142,9 @@ function printProducts() {
                 </div>
                 <p>${currentProduct.category}</p>
                 <div class="quantity-controls"></div>
-                  <button class="minusBtn" data-index="${i}">-</button>
+                  <button class="minusBtn" data-id="${currentProduct.id}">-</button>
                   <span class="count">${currentProduct.quantity}</span>
-                  <button class="plusBtn" data-index="${i}">+</button>
+                  <button class="plusBtn" data-id="${currentProduct.id}">+</button>
                 </div>
             </article>
             `;

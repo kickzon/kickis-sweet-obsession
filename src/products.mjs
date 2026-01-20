@@ -8,7 +8,7 @@ const products = [
     price: 79, 
     rating: 4.0,
     category: "Tarte",
-    img: "/img/tarte_au_chocolat.jpg",
+    img: "img/tarte_au_chocolat.jpg",
     quantity: 0
   },
   {
