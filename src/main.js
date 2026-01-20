@@ -1,187 +1,6 @@
 import './style.css';
+import products from './products.mjs';
 
-/************************************* PRODUKTER *********************************/
-
-/********************* Tarte **************************/
-const products = [
-  {
-    name: "Tarte au chocolat",
-    price: 79, 
-    rating: 4.0,
-    category: "Tarte",
-    img: "./img/tarte_au_chocolat.jpg",
-  },
-  {
-    name: "Lemon meringue tarte",
-    price: 99,
-    rating: 5.0,
-    category: "Tarte",
-    img: "img/lemon_meringue_tarte.jpg",
-  },
-  {
-    name: "Hallon- och pistagetartelette",
-    price: 95,
-    rating: 4.8,
-    category: "Tarte",
-    img: "img/hallon_pistagetartelette.jpg"
-  },
-  {
-    name: "Pistagetartelette Royal",
-    price: 95, 
-    rating: 4.0,
-    category: "Tarte",
-    img: "",
-  },
-  {
-    name: "Vaniljtartelette",
-    price: 85,
-    rating: 3.0,
-    category: "Tarte",
-    img: "",
-  },
-  {
-    name: "Gyllenbakad Äppeltartelette",
-    price: 89,
-    rating: 4.7,
-    category: "Tarte",
-    img: ""
-  },
-
-/****************** Bakelser *************************/
-
-  {
-    name: "Choux au Craquellin",
-    price: 69, 
-    rating: 4.0,
-    category: "Pastories",
-    img: ""
-  },
-  {
-    name: "Cream Horn",
-    price: 59,
-    rating: 4.0,
-    category: "Pastories",
-    img: ""
-  },
-  {
-    name: "Canelé de Bordeaux",
-    price: 59,
-    rating: 4.8,
-    category: "Pastories",
-    img: ""
-  },
-  {
-    name: "Frasig Vaniljdröm",
-    price: 59, 
-    rating: 3.7,
-    category: "Pastories",
-    img: ""
-  },
-  {
-    name: "Bärdröm Èclair",
-    price: 69,
-    rating: 4.0,
-    category: "Pastories",
-    img: ""
-  },
-  {
-    name: "Rosa Pärla",
-    price: 65,
-    rating: 4.8,
-    category: "Pastories",
-    img: ""
-  },
-
-  /**************** TÅRTA *****************************/
-
-  {
-    name: "Bär Cheesecake",
-    price: 89, 
-    rating: 4.0,
-    category: "Cake",
-    img: ""
-  },
-  {
-    name: "Cheesecake med hallon sås",
-    price: 79,
-    rating: 2.0,
-    category: "Cake",
-    img: ""
-  },
-  {
-    name: "Mörk chokladfudgetårta",
-    price: 95,
-    rating: 3.0,
-    category: "Cake",
-    img: ""
-  },
-  {
-    name: "Silkeslen Gräddrulle",
-    price: 49, 
-    rating: 3.8,
-    category: "Cake",
-    img: ""
-  },
-  {
-    name: "Mangolyx",
-    price: 79,
-    rating: 4.1,
-    category: "Cake",
-    img: ""
-  },
-  {
-    name: "Blåbärsdröm Deluxe",
-    price: 75,
-    rating: 3.7,
-    category: "Cake",
-    img: ""
-  },
-
-  /******************** DRYCK *********************/
-
-  {
-    name: "Americano",
-    price: 79, 
-    rating: 3.0,
-    category: "Drinks",
-    img: "img/americano.svg",
-  },
-  {
-    name: "Capuccino",
-    price: 89,
-    rating: 4.0,
-    category: "Drinks",
-    img: ""
-  },
-  {
-    name: "Espresso",
-    price: 69,
-    rating: 5.0,
-    category: "Drinks",
-    img: ""
-  },
-  {
-    name: "Tea",
-    price: 59,
-    rating: 3.0,
-    category: "Drinks",
-    img: "img/tea.jpg"
-  },
-  {
-    name: "Pink Lemonade",
-    price: 49,
-    rating: 5.0,
-    category: "Drinks",
-    img: ""
-  },
-  {
-    name: "Vatten",
-    price: 10,
-    rating: 5.0,
-    category: "Drinks",
-    img: ""
-  },
-];
 
 let filteredProducts = Array.from(products);
 const productsListing = document.querySelector('#products');
@@ -284,6 +103,30 @@ function sortByCategory() {
     printProducts();
 }
 
+// Plus minus knappar
+function addQuantityListeners() {
+  const plusButtons = document.querySelector('.plus');
+  const minusButtons = document.querySelector('.minus');
+
+  plusButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const index = btn.dataset.index;
+      filteredProducts[index].quantity++;
+      printProducts();
+    });
+  });
+
+  minusButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const index = btn.dataset.index;
+      if (filteredProducts[index].quantity > 0) {
+        filteredProducts[index].quantity--;
+        printProducts();
+      }
+    });
+  });
+}
+
 function printProducts() {
     productsListing.innerHTML = '';
     for (let i = 0; i < filteredProducts.length; i++) {
@@ -298,6 +141,11 @@ function printProducts() {
                     <p>Betyg: ${currentProduct.rating} ⭐</p>
                 </div>
                 <p>${currentProduct.category}</p>
+                <div class="quantity-controls"></div>
+                  <button class="minusBtn" data-index="${i}">-</button>
+                  <span class="count">${currentProduct.quantity}</span>
+                  <button class="plusBtn" data-index="${i}">+</button>
+                </div>
             </article>
             `;
 
