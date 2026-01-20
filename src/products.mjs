@@ -65,7 +65,7 @@ const products = [
     price: 69, 
     rating: 4.0,
     category: "Pastories",
-    img: "",
+    img: "img/choux_au_craquellin.jpg",
     quantity: 0
   },
   {
