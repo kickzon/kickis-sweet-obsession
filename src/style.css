@@ -28,20 +28,13 @@ div {
   gap: 10px;
 }
 
-.cart-counter button {
-  width: 30px;
-  height: 30px;
-  background-color: #000;
-  color: #FFF;
-}
-
 button {
   cursor: pointer;
 }
 
 #products {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 
 img {
@@ -50,18 +43,35 @@ img {
   margin-top: 2rem;
 }
 
-article {
+ article {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   border: 3px solid black;
   align-items: center;
-
 }
+
 .quantity-controls {
   display: flex;
   flex-direction: row;
-  
+}
 
+.minusBtn, .plusBtn {
+  width: 30px;
+  height: 30px;
+  background-color: #000;
+  color: #FFF;
+}
+
+.buyBtn {
+  width: 60px;
+  height: 30px;
+  background-color: #000;
+  color: #FFF;
+}
+
+input {
+  width: 40px;
 }
 
 @media (max-width: 720px) {
