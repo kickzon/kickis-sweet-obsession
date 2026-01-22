@@ -16,6 +16,10 @@ header {
   justify-content: space-between;
 }
 
+.hidden {
+  margin-right: 40px;
+}
+
 div {
   flex-direction: row;
   margin: 20px;
@@ -34,16 +38,16 @@ button {
 
 #products {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
 }
 
 img {
-  width: 12%;
+  width: 20%;
   height: auto;
   margin-top: 2rem;
 }
 
- article {
+article {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -61,6 +65,10 @@ img {
   height: 30px;
   background-color: #000;
   color: #FFF;
+  margin-bottom: 5px;
+  margin-top: 5px;
+  border-radius: 20%;
+  border: 2px;
 }
 
 .buyBtn {
@@ -68,6 +76,9 @@ img {
   height: 30px;
   background-color: #000;
   color: #FFF;
+  margin-bottom: 10px;
+  border: 2px;
+  border-radius: 10%;
 }
 
 input {

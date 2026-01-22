@@ -5,7 +5,7 @@ const cart = [];
 let filteredProducts = Array.from(products);
 const productsListing = document.querySelector('#products');
 
-/****************************** Filter **********************************/
+/****************************** FILTER **********************************/
 
 const tarteBtn = document.querySelector('#tarteBtn');
 tarteBtn.addEventListener('click', filterProductsByTarte);
@@ -121,7 +121,7 @@ function printProducts() {
                 </div>
                 <p>${currentProduct.category}</p>
                   <button class="minusBtn" data-id="${currentProduct.id}">-</button>
-                  <input type="number" id="amount-${currentProduct.id}" value="0" disabled>
+                  <input type="number" id="amount-${currentProduct.id}" value="1" disabled>
                   <button class="plusBtn" data-id="${currentProduct.id}">+</button>
                   <button class="buyBtn" data-id="${currentProduct.id}">Köp!</button>
             </article>
@@ -131,7 +131,7 @@ function printProducts() {
     productsListing.innerHTML = html;
 
 
-    // Minus knapp
+    /***************************************** MINUS KNAPP ****************************************/
     const minusBtn = document.querySelectorAll('#products button.minusBtn');
     minusBtn.forEach((btn) => {
       btn.addEventListener('click', decreaseProductcount);
@@ -143,7 +143,7 @@ function printProducts() {
         input.value = Number (input.value) -1;
      }
 
-     // Plus knapp
+     /***************************************** PLUS KNAPP ****************************************/
     const plusBtn = document.querySelectorAll('#products button.plusBtn');
     plusBtn.forEach((btn) => {
         btn.addEventListener('click', increaseProductCount);
@@ -155,7 +155,7 @@ function printProducts() {
           input.value = Number (input.value) + 1;
         }
 
-    // Lägga till i varukorgen
+    /***************************************** LÄGG TILL I VARUKORG *******************************/
     const buyBtn = document.querySelectorAll('#products button.buyBtn');
     buyBtn.forEach((btn) => {
         btn.addEventListener('click', addProductToCart);
@@ -176,14 +176,14 @@ function printProducts() {
             return;
           }
 
-          inputField.value = 0;
+          inputField.value = 1;
 
           const index = cart.findIndex(product => product.id === clickedBtnId);
           if (index === -1) {
-            product.amount = 1;
+            product.amount = amount;
             cart.push(product);
           } else {
-            product.amount += 1;
+            product.amount += amount;
           }
 
           updateCartTotals();
@@ -221,7 +221,7 @@ function printProducts() {
             `;
           }
 
-          // Tabort produkt från varukorgen
+          /*********************************** TABORT PRODUKT FRÅN VARUKORG ***********************/
           const deleteBtns = document.querySelectorAll('button.delete-product');
           deleteBtns.forEach((btn) =>{
             btn.addEventListener('click', deleteProductFromCart);
@@ -237,8 +237,8 @@ function printProducts() {
           }
 
 
-          // TODO
-          // Öka antalet produkter från varukorgen
+          /******************************* ÖKA ANTALET PRODUKTER FRÅN VARUKORGEN ***************************/
+          
           const cartPlusBtns = document.querySelectorAll('button.plus-cart-product');
           cartPlusBtns.forEach((btn) => {
             btn.addEventListener('click', addproductFromCart);
@@ -254,7 +254,8 @@ function printProducts() {
             updateCartTotals();
           }
 
-          //Minska antalet produkter från varukorgen
+          /******************************* MINSKA ANTALET PRODUKTER FRÅN VARUKORGEN *************************/
+          
           const cartMinusBtns = document.querySelectorAll('button.minus-cart-product');
           cartMinusBtns.forEach((btn) => {
             btn.addEventListener('click', decreaseProductFromCart);
