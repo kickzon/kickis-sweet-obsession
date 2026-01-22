@@ -43,7 +43,8 @@ button {
 
 img {
   width: 20%;
-  height: auto;
+  /*height: auto;*/
+  height: fit-content;
   margin-top: 2rem;
 }
 
