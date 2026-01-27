@@ -8,16 +8,13 @@ h1 {
   font-style: normal;
   color: rgb(171, 4, 177);
   font-size: 50px;
+  margin-left: 20px;
 }
 
 header {
   display: Flex;
   flex-direction: row;
   justify-content: space-between;
-}
-
-.hidden {
-  margin-right: 40px;
 }
 
 div {
@@ -84,6 +81,32 @@ article {
 
 input {
   width: 40px;
+}
+
+.cart-total {
+  transition: all 0.3s ease-in-out;
+}
+
+.highlight-price {
+  font-size: 2rem;
+  color: olivedrab;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  margin: 5px;
+}
+
+form input {
+  width: 100px;
+}
+
+.hidden {
+  display: none;
 }
 
 @media (max-width: 720px) {

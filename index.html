@@ -20,7 +20,7 @@
     <header>
       <h1>Kicki's Sweet Obsession</h1>
 
-      <section class="hidden">
+      <section>
         <h2>Varukorg</h2>
         <div id="cart">Varukorgen är tom.</div>
         <p class="cart-total" id="cartTotal">Totalt: 0 kr</p>
@@ -33,7 +33,7 @@
         <button id="tarteBtn">Tarte</button>
         <button id="pastoriesBtn">Bakelser</button>
         <button id="cakeBtn">Tårta</button>
-        <button id="drinksBtn">Dryck</button>
+        <button id="drinksBtn">Dryck</button> 
         <button id="showAllBtn">Visa alla</button>
       </div>
 
@@ -48,7 +48,65 @@
 
       <div id="products" class="cart-counter">
       </div>
+
     </main>
+
+    <form>
+
+        <label>
+          <span>Förnamn:</span>
+          <input type="text" id="firstName" name="firstname" autocomplete="given-name" placeholder="Förnamn" required>
+          <span class="hidden error">Fel: Förnamnet behöver minst 2 bokstäver</span>
+        </label>
+
+        <label>
+          <span>Efternamn:</span>
+          <input type="text" id="lastName" name="lastname" autocomplete="given-last-name" placeholder="Efternamn" required>
+          <span class="hidden error">Fel: Efternamnet behöver minst 2 bokstäver</span>
+        </label>
+
+        <label>
+          <span>Adress:</span>
+          <input type="text" id="address" name="address" autocomplete="address" placeholder="Adress" required>
+          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+        </label>
+
+        <label>
+          <span>Postnummer:</span>
+          <input type="tel" id="postcode" name="postcode" autocomplete="zip-code" placeholder="Postnummer" required>
+          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+        </label>
+
+        <label>
+          <span>EV. portkod:</span>
+          <input type="tel" inputmode="number" pattern="[0-9]*" id="accessCode" name="accesscode" autocomplete="code" placeholder="Ev.portkod">
+          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+        </label>
+
+        <label>
+          <span>Telefonnummer:</span>
+          <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="Phonenumber" placeholder="Telefonnummer">
+          <span class="hidden error">Fel: måste innehålla minst 9 siffror</span> <!-- TODO -->
+        </label>
+
+        <label>
+          <span>E-post:</span>
+          <input type="email" name="email" id="email" autocomplete="email" placeholder="E-post" required>
+          <span class="hidden error">Fel: E-postadressen har fel format</span>
+        </label>
+
+        <label for="invoiceRadio" class="payment-option">
+          <input type="radio" id="invoiceRadio" name="invoiceOrCard" value="invoice">
+          <span>Faktura</span>
+        </label>
+
+        <label for="cardRadio" class="payment-option">
+          <input type="radio" id="cardRadio" name="invoiceOrCard" value="card">
+          <span>Kort</span>
+        </label>
+
+        <button id="orderBtn" disabled>Beställ</button>
+      </form>
 
     <footer>footer</footer>
     <script type="module" src="/src/main.js"></script>

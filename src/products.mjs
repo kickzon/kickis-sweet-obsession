@@ -227,6 +227,7 @@ const products = [
     img: "img/water.jpg",
     quantity: 0
   },
+  
 ];
 
 

@@ -140,7 +140,12 @@ function printProducts() {
      function decreaseProductcount(e) {
         const clickedBtnId = e.target.dataset.id;
         const input = document.querySelector(`#amount-${clickedBtnId}`);
-        input.value = Number (input.value) -1;
+
+        let amount = Number(input.valu) -1;
+        if (amount < 1) {
+            amount = 1;
+        }
+        input.value = amount;
      }
 
      /***************************************** PLUS KNAPP ****************************************/
@@ -202,6 +207,19 @@ function printProducts() {
 
             cartTotalElement.innerHTML = `Totalt: ${cartTotal} kr`;
 
+            highlightCartTotalChange();
+        }
+
+        function highlightCartTotalChange() {
+            cartTotalElement.classList.add('highlight-price');
+
+            const SECONDS_IN_MS = 1000;
+            const SECONDS = 1;
+            setTimeout(removeCartTotalHighlight, SECONDS_IN_MS * SECONDS);
+        }
+
+        function removeCartTotalHighlight() {
+            cartTotalElement.classList.remove('highlight-price');
         }
 
         const cartSection = document.querySelector('#cart');
@@ -211,7 +229,8 @@ function printProducts() {
           for (let i = 0; i < cart.length; i++) {
             cartSection.innerHTML += `
             <article>
-              ${cart[i].name}: 
+              ${cart[i].name}: <br>
+              ${cart[i].price} Kr
               <button data-id="${cart[i].id}" class="minus-cart-product">-</button>
               ${cart[i].amount} st
               <button data-id="${cart[i].id}" class="plus-cart-product">+</button>
