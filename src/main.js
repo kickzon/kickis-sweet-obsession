@@ -318,7 +318,7 @@ function printProducts() {
         /************************** SPECIAL REGLER ******************************/
         /************************************************************************/
 
-      let cartSum = cartTotalElement();
+      let cartSum = cartTotal;
       let shippingCost = 25;
       let orderProductCount = products.amount;
       const date = new Date(2026, 0, 26, 9, 0);
