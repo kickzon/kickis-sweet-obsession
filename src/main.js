@@ -5,7 +5,9 @@ const cart = [];
 let filteredProducts = Array.from(products);
 const productsListing = document.querySelector('#products');
 
+/************************************************************************/
 /****************************** FILTER **********************************/
+/************************************************************************/
 
 const tarteBtn = document.querySelector('#tarteBtn');
 tarteBtn.addEventListener('click', filterProductsByTarte);
@@ -42,7 +44,9 @@ function showAllProducts() {
     printProducts();
 }
 
-/************************************** SORTERA **************************/
+/************************************************************************/
+/****************************** SORTERA *********************************/
+/************************************************************************/
 
 const sortByNameBtn = document.querySelector('#sortByNameBtn');
 sortByNameBtn.addEventListener('click', sortByName);
@@ -66,7 +70,7 @@ function sortByName() {
 const sortByPriceBtn = document.querySelector('#sortByPriceBtn');
 sortByPriceBtn.addEventListener('click', sortByPrice);
 function sortByPrice() {
-    filteredProducts.sort((product1, product2) => product1.price > product2.price);
+    filteredProducts.sort((product1, product2) => product1.price - product2.price);
     printProducts();
 }
 
@@ -131,7 +135,9 @@ function printProducts() {
     productsListing.innerHTML = html;
 
 
-    /***************************************** MINUS KNAPP ****************************************/
+    /************************************************************************/
+    /****************************** MINUS KNAPP *****************************/
+    /************************************************************************/
     const minusBtn = document.querySelectorAll('#products button.minusBtn');
     minusBtn.forEach((btn) => {
       btn.addEventListener('click', decreaseProductcount);
@@ -141,14 +147,16 @@ function printProducts() {
         const clickedBtnId = e.target.dataset.id;
         const input = document.querySelector(`#amount-${clickedBtnId}`);
 
-        let amount = Number(input.valu) -1;
+        let amount = Number(input.value) -1;
         if (amount < 1) {
             amount = 1;
         }
         input.value = amount;
      }
 
-     /***************************************** PLUS KNAPP ****************************************/
+    /************************************************************************/
+    /****************************** PLUS KNAPP ******************************/
+    /************************************************************************/
     const plusBtn = document.querySelectorAll('#products button.plusBtn');
     plusBtn.forEach((btn) => {
         btn.addEventListener('click', increaseProductCount);
@@ -160,7 +168,9 @@ function printProducts() {
           input.value = Number (input.value) + 1;
         }
 
-    /***************************************** LÄGG TILL I VARUKORG *******************************/
+    /************************************************************************/
+    /**************************** LÄGG I VARUKORG ***************************/
+    /************************************************************************/
     const buyBtn = document.querySelectorAll('#products button.buyBtn');
     buyBtn.forEach((btn) => {
         btn.addEventListener('click', addProductToCart);
@@ -240,7 +250,9 @@ function printProducts() {
             `;
           }
 
-          /*********************************** TABORT PRODUKT FRÅN VARUKORG ***********************/
+        /************************************************************************/
+        /******************* TABORT PRODUKT FRÅN VARUKORG ***********************/
+        /************************************************************************/
           const deleteBtns = document.querySelectorAll('button.delete-product');
           deleteBtns.forEach((btn) =>{
             btn.addEventListener('click', deleteProductFromCart);
@@ -256,7 +268,9 @@ function printProducts() {
           }
 
 
-          /******************************* ÖKA ANTALET PRODUKTER FRÅN VARUKORGEN ***************************/
+        /************************************************************************/
+        /*************** ÖKA ANTALET PRODUKTER FRÅN VARUKORGEN ******************/
+        /************************************************************************/
           
           const cartPlusBtns = document.querySelectorAll('button.plus-cart-product');
           cartPlusBtns.forEach((btn) => {
@@ -273,7 +287,9 @@ function printProducts() {
             updateCartTotals();
           }
 
-          /******************************* MINSKA ANTALET PRODUKTER FRÅN VARUKORGEN *************************/
+        /************************************************************************/
+        /*************** MINSKA ANTALET PRODUKTER FRÅN VARUKORGEN ***************/
+        /************************************************************************/
           
           const cartMinusBtns = document.querySelectorAll('button.minus-cart-product');
           cartMinusBtns.forEach((btn) => {
@@ -294,6 +310,142 @@ function printProducts() {
           }
         }
       }
+
+      printProducts();
+
+
+        /************************************************************************/
+        /************************** SPECIAL REGLER ******************************/
+        /************************************************************************/
+
+      let cartSum = cartTotalElement();
+      let shippingCost = 25;
+      let orderProductCount = products.amount;
+      const date = new Date(2026, 0, 26, 9, 0);
+
+      function calculateShipping() {
+        if (orderProductCount > 15) {
+            shippingCost = 0;
+        } else {
+            shippingCost = 25 + (0.1 * cartSum);
+        }
+
+        document.querySelector('#shippingCost').innerHTML = `Fraktkostnad:${shippingCost} kr`;
+      }
+
+      calculateShipping();
+
+      const MONDAY = 1;
+      if (date.getDay() === MONDAY && date.getHours() < 10) {
+        cartSum *= 0.9;
+
+        document.querySelector('#discount').innerHTML = 'Måndagsrabatt: 10% på hela beställningen.'
+      }
+
+      document.querySelector('#cartTotal').innerHTML = `${cartSum} kr`;
+
+
+
+    /************************************************************************/
+    /******************************* FORMULÄR *******************************/
+    /************************************************************************/
+
+        
+    /****************** FÖRNAMN *******************/
+      const firstNameRegEx = /^[A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö]$/;
+      const firstName = document.querySelector('#firstName');
+      firstName.addEventListener('focusout', validateFirstNameField);
+
+      function validateFirstNameField() {
+        const inputFieldValue = firstName.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isValidFirstName = firstNameRegEx.test(inputFieldValue);
+
+        if(isValidFirstName) {
+            firstName.nextElementSibling.classList.add('hidden');
+        } else {
+            firstName.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isValidFirstName;
+      }
+
+    /****************** EFTERNAMN *******************/
+      const lastNameRegEx = /^[A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö]$/;
+      const lastName = document.querySelector('#lastName');
+      lastName.addEventListener('focusout', validateLastNameField);
+
+      function validateLastNameField() {
+        const inputFieldValue = lastName.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isValidLastName = lastNameRegEx.test(inputFieldValue);
+
+        if(isValidLastName) {
+            lastName.nextElementSibling.classList.add('hidden');
+        } else {
+            lastName.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isValidLastName;
+      }
+
+      /****************** ADRESS *******************/
+      const addressRegEx = /^[A-ZÅÄÖ][a-zåäöA-ZÅÄÖ\s.-]+$/;
+      const address = document.querySelector('#address');
+      address.addEventListener('focusout', validateAddressField);
+
+      function validateAddressField() {
+        const inputFieldValue = address.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isValidAddress = addressRegEx.test(inputFieldValue);
+
+        if(isValidAddress) {
+            address.nextElementSibling.classList.add('hidden');
+        } else {
+            address.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isValidAddress;
+      }
+
+      /****************** POSTNUMMER *******************/
+      const postCodeRegEx = /^\d{3}\s?\d{2}$/;
+      const postCode = document.querySelector('#postCode');
+      postCode.addEventListener('focusout', validatePostCodeField);
+
+      function validatePostCodeField() {
+        const inputFieldValue = postCode.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isValidPostCode = postCodeRegEx.test(inputFieldValue);
+
+        if(isValidPostCode) {
+            postCode.nextElementSibling.classList.add('hidden');
+        } else {
+            postCode.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isValidPostCode;
+      }
+
+
+      
+
+
     
 
-printProducts();

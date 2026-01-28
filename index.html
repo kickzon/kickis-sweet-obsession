@@ -14,16 +14,19 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="src/style.css" type="text/css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <title>FED25D | Inlämningsuppgift 1</title>
   </head>
   <body>
     <header>
       <h1>Kicki's Sweet Obsession</h1>
 
-      <section>
+      <section id="orderSummary">
         <h2>Varukorg</h2>
+        <p id="discount"></p>
         <div id="cart">Varukorgen är tom.</div>
-        <p class="cart-total" id="cartTotal">Totalt: 0 kr</p>
+        <p id="shippingCost"></p>
+        <p>Totalsumma inkl. frakt: <span class="cart-total" id="cartTotal">Totalt: 0 kr</span></p>
       </section>
     </header>
 
@@ -51,48 +54,47 @@
 
     </main>
 
-    <form>
-
+    <form id="orderForm">
         <label>
           <span>Förnamn:</span>
-          <input type="text" id="firstName" name="firstname" autocomplete="given-name" placeholder="Förnamn" required>
-          <span class="hidden error">Fel: Förnamnet behöver minst 2 bokstäver</span>
+            <input type="text" id="firstName" name="firstname" autocomplete="given-name" placeholder="Förnamn" required>
+            <span class="hidden error">Fel: Förnamnet behöver minst 2 bokstäver</span>
         </label>
 
         <label>
           <span>Efternamn:</span>
-          <input type="text" id="lastName" name="lastname" autocomplete="given-last-name" placeholder="Efternamn" required>
-          <span class="hidden error">Fel: Efternamnet behöver minst 2 bokstäver</span>
+            <input type="text" id="lastName" name="lastname" autocomplete="given-last-name" placeholder="Efternamn" required>
+            <span class="hidden error">Fel: Efternamnet behöver minst 2 bokstäver</span>
         </label>
 
         <label>
           <span>Adress:</span>
-          <input type="text" id="address" name="address" autocomplete="address" placeholder="Adress" required>
-          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <input type="text" id="address" name="address" autocomplete="address" placeholder="Adress" required>
+            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
         </label>
 
         <label>
           <span>Postnummer:</span>
-          <input type="tel" id="postcode" name="postcode" autocomplete="zip-code" placeholder="Postnummer" required>
-          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <input type="tel" id="postCode" name="postcode" autocomplete="zip-code" placeholder="Postnummer" required>
+            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
         </label>
 
         <label>
           <span>EV. portkod:</span>
-          <input type="tel" inputmode="number" pattern="[0-9]*" id="accessCode" name="accesscode" autocomplete="code" placeholder="Ev.portkod">
-          <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <input type="tel" inputmode="number" pattern="[0-9]*" id="accessCode" name="accesscode" autocomplete="code" placeholder="Ev.portkod">
+            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
         </label>
 
         <label>
           <span>Telefonnummer:</span>
-          <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="Phonenumber" placeholder="Telefonnummer">
-          <span class="hidden error">Fel: måste innehålla minst 9 siffror</span> <!-- TODO -->
+            <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="Phonenumber" placeholder="Telefonnummer">
+            <span class="hidden error">Fel: måste innehålla minst 9 siffror</span> <!-- TODO -->
         </label>
 
         <label>
           <span>E-post:</span>
-          <input type="email" name="email" id="email" autocomplete="email" placeholder="E-post" required>
-          <span class="hidden error">Fel: E-postadressen har fel format</span>
+            <input type="email" name="email" id="email" autocomplete="email" placeholder="E-post" required>
+            <span class="hidden error">Fel: E-postadressen har fel format</span>
         </label>
 
         <label for="invoiceRadio" class="payment-option">
