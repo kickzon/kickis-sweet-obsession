@@ -105,6 +105,7 @@ function sortByCategory() {
     });
 
     printProducts();
+    
 }
 
 function printProducts() {
@@ -218,6 +219,8 @@ function printProducts() {
             cartTotalElement.innerHTML = `Totalt: ${cartTotal} kr`;
 
             highlightCartTotalChange();
+            calculateSpecialRules();
+            updatePaymentOptions();
         }
 
         function highlightCartTotalChange() {
@@ -314,37 +317,156 @@ function printProducts() {
       printProducts();
 
 
-        /************************************************************************/
-        /************************** SPECIAL REGLER ******************************/
-        /************************************************************************/
+    /************************************************************************/
+    /************************** SPECIAL REGLER ******************************/
+    /************************************************************************/
 
-      let cartSum = cartTotal;
-      let shippingCost = 25;
-      let orderProductCount = products.amount;
-      const date = new Date(2026, 0, 26, 9, 0);
+    /**************** MÅNDAGS RABATT ******************/
+      function calculateSpecialRules() {
+        let cartSum = 0;
+        let orderProductCount = 0;
 
-      function calculateShipping() {
+        for (let i = 0; i < cart.length; i++) {
+            const productSum = cart[i].price * cart[i].amount;
+            cartSum += productSum;
+            orderProductCount += cart[i].amount;
+        }
+
+        let shippingCost = 0;
         if (orderProductCount > 15) {
             shippingCost = 0;
         } else {
-            shippingCost = 25 + (0.1 * cartSum);
+            shippingCost = 25;
         }
 
-        document.querySelector('#shippingCost').innerHTML = `Fraktkostnad:${shippingCost} kr`;
+        const date = new Date();
+        const MONDAY = 1;
+        let discount = 0;
+        let discountText = '';
+
+        if (date.getDay() === MONDAY && date.getHours() < 10) {
+            discount = cartSum * 0.1;
+            cartSum *= 0.9;
+            discountText = `Måndagsrabatt: 10% (-${discount.toFixed(2)} kr)`;
+        }
+
+        const totalSum = cartSum + shippingCost;
+
+        const shippingCostElement = document.querySelector('#shippingCost');
+        if (shippingCostElement) {
+            shippingCostElement.innerHTML = `Fraktkostnad: ${shippingCost.toFixed(2)} kr`;
+        }
+
+        const discountElement = document.querySelector('#discount');
+        if (discountElement) {
+            discountElement.innerHTML = discountText;
+        }
+
+        const grandTotalElement = document.querySelector('#grandTotal');
+        if (grandTotalElement) {
+            grandTotalElement.innerHTML = `Totalt att betala: ${totalSum.toFixed(2)} kr`;
+        }
+
+        return {
+            cartSum: cartSum,
+            shippingCost: shippingCost,
+            discount: discount,
+            totalSum: totalSum
+        };
       }
 
-      calculateShipping();
+      /************ HELG PÅSLAG ***************/
 
-      const MONDAY = 1;
-      if (date.getDay() === MONDAY && date.getHours() < 10) {
-        cartSum *= 0.9;
+      function isWeekendSurcharge() {
+        const date = new Date(2026, 0, 25, 9, 0);
+        const day = date.getDay();
+        const hour = date.getHours();
 
-        document.querySelector('#discount').innerHTML = 'Måndagsrabatt: 10% på hela beställningen.'
+        const FRIDAY = 5;
+        const SATURDAY = 6;
+        const SUNDAY = 0;
+        const MONDAY = 1;
+
+        if (day === FRIDAY && hour >= 15) {
+            return true;
+        }
+
+        if (day === SATURDAY) {
+            return true;
+        }
+
+        if (day === SUNDAY) {
+            return true;
+        }
+
+        if (day === MONDAY && hour < 3) {
+            return true;
+        }
+
+        return false;
       }
 
-      document.querySelector('#cartTotal').innerHTML = `${cartSum} kr`;
+      function getPriceWithSurcharge(product) {
+        let price = product.price;
 
+        if (isWeekendSurcharge()) {
+            price = price * 1.15;
+        }
 
+        if (product.amount >= 10) {
+            price = price * 0.9;
+        }
+
+        return price;
+      }
+
+      /*************** TABORT FAKTURA ALLTERNATIV ***********/
+
+      function updatePaymentOptions() {
+        const invoiceOption = document.querySelector('#invoiceRadio');
+        const invoiceLabel = invoiceOption ? invoiceOption.closest('.payment-option') : null;
+        const paymentMessage = document.querySelector('#paymentMessage');
+
+        let cartSum = 0;
+        for (let i = 0; i < cart.length; i++) {
+            const price = getPriceWithSurcharge(cart[i]);
+            const productSum = price * cart[i].amount;
+            cartSum += productSum;
+        }
+
+        if (cartSum > 800) {
+            if (invoiceOption) {
+                invoiceOption.disabled = true;
+
+                if (invoiceOption.checked) {
+                    const cardOption = document.querySelector('#cardRadio');
+                    if (cardOption) {
+                        cardOption.checked = true;
+                    }
+                }
+            }
+
+            if (invoiceLabel) {
+                invoiceOption.styele.opacity = '0.5';
+                invoiceLabel.styele.pointerEvents = 'none';
+            }
+
+            if (paymentMessage) {
+                paymentMessage.innerHTML = '⚠️ Faktura är inte tillgängligt för beställningar över 800 kr';
+                paymentMessage.styele.display = 'block';
+            }
+        } else {
+            if (invoiceOption) {
+                invoiceOption.disabled = false;
+            }
+
+            if (invoiceLabel) {
+                invoiceLabel.style.opacity = '1';
+                invoiceLabel.styele.pointerEvents = 'auto';
+            }
+        }
+      }
+      
 
     /************************************************************************/
     /******************************* FORMULÄR *******************************/

@@ -23,10 +23,11 @@
 
       <section id="orderSummary">
         <h2>Varukorg</h2>
-        <p id="discount"></p>
-        <div id="cart">Varukorgen är tom.</div>
-        <p id="shippingCost"></p>
-        <p>Totalsumma inkl. frakt: <span class="cart-total" id="cartTotal">Totalt: 0 kr</span></p>
+        <p id="discount" class="discount-text"></p>
+        <div id="cart" class="cart-items">Varukorgen är tom.</div>
+        <p id="shippingCost" class="shipping-cost">Fraktkostnad: 0 kr</p>
+        <span class="cart-total" id="cartTotal">Totalt: 0 kr</span>
+        <p class="grand-total" id="grandTotal">Totalt att betala inkl. frakt: 0 kr</p>
       </section>
     </header>
 
@@ -97,15 +98,21 @@
             <span class="hidden error">Fel: E-postadressen har fel format</span>
         </label>
 
-        <label for="invoiceRadio" class="payment-option">
-          <input type="radio" id="invoiceRadio" name="invoiceOrCard" value="invoice">
-          <span>Faktura</span>
-        </label>
+        <div class="payment-options">
+          <h3>Välj betalsätt</h3>
 
-        <label for="cardRadio" class="payment-option">
-          <input type="radio" id="cardRadio" name="invoiceOrCard" value="card">
-          <span>Kort</span>
-        </label>
+          <label for="invoiceRadio" class="payment-option">
+            <input type="radio" id="invoiceRadio" name="invoiceOrCard" value="invoice">
+            <span>Faktura</span>
+          </label>
+
+          <label for="cardRadio" class="payment-option">
+            <input type="radio" id="cardRadio" name="invoiceOrCard" value="card">
+            <span>Kort</span>
+          </label>
+
+          <p id="paymentMessage" class="payment-warning" style="display: none;"></p>
+        </div>
 
         <button id="orderBtn" disabled>Beställ</button>
       </form>
