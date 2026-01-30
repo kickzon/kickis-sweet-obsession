@@ -64,31 +64,30 @@
 
         <label>
           <span>Efternamn:</span>
-            <input type="text" id="lastName" name="lastname" autocomplete="given-last-name" placeholder="Efternamn" required>
+            <input type="text" id="lastName" name="lastname" autocomplete="family-name" placeholder="Efternamn" required>
             <span class="hidden error">Fel: Efternamnet behöver minst 2 bokstäver</span>
         </label>
 
         <label>
           <span>Adress:</span>
-            <input type="text" id="address" name="address" autocomplete="address" placeholder="Adress" required>
+            <input type="text" id="address" name="address" autocomplete="street-address" placeholder="Adres" required>
             <span class="hidden error">Ogiltig adress. Använd formatet: Gatunamn nummer (t.ex. Kungsgatan 4)</span> 
         </label>
 
         <label>
           <span>Postnummer:</span>
-            <input type="tel" id="postCode" name="postcode" autocomplete="zip-code" placeholder="Postnummer" required>
+            <input type="tel" id="postCode" name="postcode" autocomplete="postal-code" placeholder="Postnummer" required>
             <span class="hidden error">Fel: Ange ett giltigt postnummer (5 siffror, t.ex. 123 45)</span> 
         </label>
 
         <label>
           <span>EV. portkod:</span>
-            <input type="tel" inputmode="number" pattern="[0-9]*" id="accessCode" name="accesscode" autocomplete="code" placeholder="Ev.portkod">
-            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <input type="text" pattern="[0-9]*" id="accessCode" name="accesscode" placeholder="Ev.portkod">
         </label>
 
         <label>
           <span>Telefonnummer:</span>
-            <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="Phonenumber" placeholder="Telefonnummer">
+            <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="tel" placeholder="Telefonnummer">
             <span class="hidden error">Fel: Ange ett giltigt telefonnummer (t.ex. 070-123 45 67 eller +46701234567)</span> 
         </label>
 
@@ -98,7 +97,7 @@
             <span class="hidden error">Fel: Ange en giltig e-postadress, till exempel namn@exempel.se</span>
         </label>
 
-        <div>
+      <div>
         <label>
           <input type="radio" id="privacyCheck">
            Jag godkänner behandlingen av mina personuppgifter

@@ -126,7 +126,7 @@ function printProducts() {
                 </div>
                 <p>${currentProduct.category}</p>
                   <button class="minusBtn" data-id="${currentProduct.id}">-</button>
-                  <input type="number" id="amount-${currentProduct.id}" value="1" disabled>
+                  <input type="number" name="amount" id="amount-${currentProduct.id}" value="1" disabled>
                   <button class="plusBtn" data-id="${currentProduct.id}">+</button>
                   <button class="buyBtn" data-id="${currentProduct.id}">Köp!</button>
             </article>
