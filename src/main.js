@@ -251,6 +251,7 @@ function printProducts() {
 
               </article>
             `;
+
           }
 
         /************************************************************************/
@@ -336,7 +337,7 @@ function printProducts() {
         if (orderProductCount > 15) {
             shippingCost = 0;
         } else {
-            shippingCost = 25;
+            shippingCost = 25 + (0.1 * cartSum);
         }
 
         const date = new Date();
@@ -378,7 +379,7 @@ function printProducts() {
       /************ HELG PÅSLAG ***************/
 
       function isWeekendSurcharge() {
-        const date = new Date(2026, 0, 25, 9, 0);
+        const date = new Date();
         const day = date.getDay();
         const hour = date.getHours();
 
@@ -446,11 +447,6 @@ function printProducts() {
                 }
             }
 
-            if (invoiceLabel) {
-                invoiceOption.styele.opacity = '0.5';
-                invoiceLabel.styele.pointerEvents = 'none';
-            }
-
             if (paymentMessage) {
                 paymentMessage.innerHTML = '⚠️ Faktura är inte tillgängligt för beställningar över 800 kr';
                 paymentMessage.styele.display = 'block';
@@ -459,13 +455,101 @@ function printProducts() {
             if (invoiceOption) {
                 invoiceOption.disabled = false;
             }
-
-            if (invoiceLabel) {
-                invoiceLabel.style.opacity = '1';
-                invoiceLabel.styele.pointerEvents = 'auto';
-            }
         }
       }
+
+    /********************* TÖMMER BESTÄLLNINGSFORMULÄRET ********************/
+
+    // Timer - variabler
+    let inactivityTimer;
+    let warningTimer;
+    const INACTIVITY_TIME = 15 * 60 * 1000;
+    const WARNING_TIME = 13 * 60 * 1000;
+
+    //funktion för att starta om timern
+    function resetInactivityTimer() {
+        clearTimeout(inactivityTimer);
+        clearTimeout(warningTimer);
+
+        // Döljer varning om den visas
+        const warningElement = document.querySelector('#timeoutWarning');
+        if (warningElement) {
+            warningElement.style.display = 'none';
+        }
+
+        // Varnar efter 13 minuter
+        warningTimer = setTimeout(() => {
+            showTimoutWarning();
+        }, WARNING_TIME);
+
+        // Tömmer förmulär efter 15 min
+        inactivityTimer = setTimeout(() => {
+            clearOrderForm();
+        }, INACTIVITY_TIME);
+    }
+
+    // Funktion för att visa varning
+    function showTimoutWarning() {
+        alert ('⚠️ Ditt beställningsformulär kommer att rensas om 2 minuter om du inte slutför din beställning!');
+    }
+
+    // Funktion för att tömma beställningsformuläret
+    function clearOrderForm() {
+        const allForms = document.querySelectorAll('.order-form');
+        allForms.forEach((form, index) => {
+            if (index > 0) {
+                form.remove();
+            }
+        });
+
+        // Rensa det första formuläret
+        const firstForm = document.querySelector('.order-form[data-customer="1"]');
+        if (firstForm) {
+            const inputs = firstForm.querySelectorAll('input');
+            inputs.forEach(input => {
+                input.value = '';
+                input.disabled = false;
+                input.classList.remove('filled');
+            });
+
+            firstForm.classList.remove('completed', 'editing', 'locked');
+            const badge = firstForm.querySelector('.completion-badge');
+            if (badge) {
+                badge.remove();
+            }
+        }
+
+        // Återställer räknare
+        costumerCount = 1;
+        completedForms.clear();
+
+        // Rensa betalningsmetod
+        const invoiceRadio = document.querySelector('#invocieRadio');
+        const cardRadio = document.querySelector('#cardRadio');
+        if (invoiceRadio) invoiceRadio.checked = false;
+        if (cardRadio) cardRadio.checked = true;
+
+        // Visa meddelande
+        alert('⏰ Du var för långsam! Beställningsformuläret har rensats. Du har 15 minuter på dig att slutföra din beställning.');
+
+        // Fokusera på första fältet
+        const firstInput = firstForm ? firstForm.querySelector('input') : null;
+        if (firstInput) {
+            firstInput.focus();
+        }
+    }
+
+    // Starta timer när sidan laddas
+    document.addEventListener('DOMContentLoaded', function() {
+        resetInactivityTimer();
+        updatePaymentOptions();
+    });
+
+    // Återställ timer vid varje händelse
+    document.addEventListener('click', resetInactivityTimer);
+    document.addEventListener('keypress', resetInactivityTimer);
+    document.addEventListener('input', resetInactivityTimer);
+    document.addEventListener('change', resetInactivityTimer);
       
 
     /************************************************************************/
@@ -474,7 +558,7 @@ function printProducts() {
 
         
     /****************** FÖRNAMN *******************/
-      const firstNameRegEx = /^[A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö]$/;
+      const firstNameRegEx = /^[A-Za-zÅÄÖåäö]{2,}([A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö])?$/;
       const firstName = document.querySelector('#firstName');
       firstName.addEventListener('focusout', validateFirstNameField);
 
@@ -497,7 +581,7 @@ function printProducts() {
       }
 
     /****************** EFTERNAMN *******************/
-      const lastNameRegEx = /^[A-Za-zÅÄÖåäö][A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö]$/;
+      const lastNameRegEx = /^[A-Za-zÅÄÖåäö]{2,}([A-Za-zÅÄÖåäö' -]*[A-Za-zÅÄÖåäö])?$/;
       const lastName = document.querySelector('#lastName');
       lastName.addEventListener('focusout', validateLastNameField);
 
@@ -520,7 +604,7 @@ function printProducts() {
       }
 
       /****************** ADRESS *******************/
-      const addressRegEx = /^[A-ZÅÄÖ][a-zåäöA-ZÅÄÖ\s.-]+$/;
+      const addressRegEx = /^[A-ZÅÄÖ][a-zåäöA-ZÅÄÖ0-9\s.,-]{1,}$/;
       const address = document.querySelector('#address');
       address.addEventListener('focusout', validateAddressField);
 
@@ -548,7 +632,7 @@ function printProducts() {
       postCode.addEventListener('focusout', validatePostCodeField);
 
       function validatePostCodeField() {
-        const inputFieldValue = postCode.value;
+        const inputFieldValue = postCode.value.trim();
 
         if(inputFieldValue.length === 0) {
             return;
@@ -565,7 +649,139 @@ function printProducts() {
         return isValidPostCode;
       }
 
+      /****************** TELEFONNUMMER *******************/
+      const phoneNumberRegEx = /^[\+]?[(]?[0-9]{1,4}[)]?[-\s\.]?[(]?[0-9]{1,4}[)]?[-\s\.]?[0-9]{1,9}$/;
+      const phoneNumber = document.querySelector('#phoneNumber');
+      phoneNumber.addEventListener('focusout', validatePhoneNumberField);
 
+      function validatePhoneNumberField() {
+        const inputFieldValue = phoneNumber.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isvalidPhoneNumber = phoneNumberRegEx.test(inputFieldValue);
+
+        if(isvalidPhoneNumber) {
+            phoneNumber.nextElementSibling.classList.add('hidden');
+        } else {
+            phoneNumber.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isvalidPhoneNumber;
+      }
+
+      /************* E-POST ******************/
+      const emailRexEx = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+      const email = document.querySelector('#email');
+      email.addEventListener('focusout', validateEmailField);
+
+      function validateEmailField() {
+        const inputFieldValue = email.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isvalidEmail = emailRexEx.test(inputFieldValue);
+
+        if(isvalidEmail) {
+            email.nextElementSibling.classList.add('hidden');
+        } else {
+            email.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isvalidEmail;
+      }
+
+      /******************** VÄLJ BETALSÄTT ***************/
+
+    const invoiceFields = document.querySelector('#invoiceFields');
+    const invoiceRadio = document.querySelector('#invoiceRadio');
+    invoiceRadio.addEventListener('change', toggleInvoiceField);
+    function toggleInvoiceField() {
+        if(invoiceRadio.checked) {
+           invoiceFields.classList.remove('hidden');
+           cardFields.classList.add('hidden');
+        }
+    }
+
+    const cardFields = document.querySelector('#cardFields');
+    const cardRadio = document.querySelector('#cardRadio');
+    cardRadio.addEventListener('change', toggleCardField);
+    function toggleCardField() {
+        if(cardRadio.checked) {
+            cardFields.classList.remove('hidden');
+            invoiceFields.classList.add('hidden');
+        }
+    }
+    
+    
+    const ssnRegEx = /^(19|20)?\d{6}[- ]?\d{4}$/;
+    const ssn = document.querySelector('#ssn');
+    ssn.addEventListener('focusout', validateSsnField);
+
+      function validateSsnField() {
+        const inputFieldValue = ssn.value;
+
+        if(inputFieldValue.length === 0) {
+            return;
+        }
+
+        const isvalidSsn = ssnRegEx.test(inputFieldValue);
+
+        if(isvalidSsn) {
+            ssn.nextElementSibling.classList.add('hidden');
+        } else {
+            ssn.nextElementSibling.classList.remove('hidden');
+        }
+
+        return isvalidSsn;
+    }
+      
+// Beställknappen
+
+const orderBtn = document.querySelector('#orderBtn');
+const invoiceRadioBtn = document.querySelector('#invoiceRadio');
+const cardRadioBtn = document.querySelector('#cardRadio');
+const ssnInput = document.querySelector('#ssn');
+const ssnError = document.querySelector('#ssnError');
+const orderSummary = document.querySelector('#orderSummary');
+
+// Funktion för att kolla om knappen ska aktiveras
+function toggleOrderBtn() {
+  if (invoiceRadioBtn.checked) {
+    const ssnRegex = /^(19|20)?\d{6}[- ]?\d{4}$/;
+    orderBtn.disabled = !ssnRegex.test(ssnInput.value);
+  } else if (cardRadioBtn.checked) {
+    orderBtn.disabled = false;
+  } else {
+    orderBtn.disabled = true;
+  }
+}
+
+// Lyssna på ändringar
+invoiceRadio.addEventListener('change', toggleOrderBtn);
+cardRadio.addEventListener('change', toggleOrderBtn);
+ssnInput.addEventListener('input', toggleOrderBtn);
+
+// Klick på Beställ-knappen
+orderBtn.addEventListener('click', () => {
+  let paymentMethod = invoiceRadio.checked ? 'Faktura' : 'Kort';
+  let deliveryTime = '3-5 arbetsdagar'; 
+
+  let summaryHtml = `
+    <h3>Beställning mottagen!</h3>
+    <p>Betalsätt: ${paymentMethod}</p>
+    ${invoiceRadio.checked ? `<p>Personnummer: ${ssnInput.value}</p>` : ''}
+    <p>Beräknad leveranstid: ${deliveryTime}</p>
+  `;
+
+  orderSummary.innerHTML = summaryHtml;
+  orderSummary.classList.remove('hidden');
+});
+      
       
 
 

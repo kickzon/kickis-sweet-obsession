@@ -55,7 +55,7 @@
 
     </main>
 
-    <form id="orderForm">
+    <form id="orderForm" class="order-form">
         <label>
           <span>Förnamn:</span>
             <input type="text" id="firstName" name="firstname" autocomplete="given-name" placeholder="Förnamn" required>
@@ -71,13 +71,13 @@
         <label>
           <span>Adress:</span>
             <input type="text" id="address" name="address" autocomplete="address" placeholder="Adress" required>
-            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <span class="hidden error">Ogiltig adress. Använd formatet: Gatunamn nummer (t.ex. Kungsgatan 4)</span> 
         </label>
 
         <label>
           <span>Postnummer:</span>
             <input type="tel" id="postCode" name="postcode" autocomplete="zip-code" placeholder="Postnummer" required>
-            <span class="hidden error">Fel: Förnamn behöver minst 2 bokstäver</span> <!-- TODO -->
+            <span class="hidden error">Fel: Ange ett giltigt postnummer (5 siffror, t.ex. 123 45)</span> 
         </label>
 
         <label>
@@ -89,16 +89,35 @@
         <label>
           <span>Telefonnummer:</span>
             <input type="tel" id="phoneNumber" name="phonenumber" autocomplete="Phonenumber" placeholder="Telefonnummer">
-            <span class="hidden error">Fel: måste innehålla minst 9 siffror</span> <!-- TODO -->
+            <span class="hidden error">Fel: Ange ett giltigt telefonnummer (t.ex. 070-123 45 67 eller +46701234567)</span> 
         </label>
 
         <label>
           <span>E-post:</span>
             <input type="email" name="email" id="email" autocomplete="email" placeholder="E-post" required>
-            <span class="hidden error">Fel: E-postadressen har fel format</span>
+            <span class="hidden error">Fel: Ange en giltig e-postadress, till exempel namn@exempel.se</span>
         </label>
 
-        <div class="payment-options">
+        <div>
+        <label>
+          <input type="radio" id="privacyCheck">
+           Jag godkänner behandlingen av mina personuppgifter
+        </label>
+      </div>
+
+      <div>
+        <label>
+          <input type="radio" id="newsletterCheck" checked>
+          Jag vill prenumerera på nyhetsbrevet
+        </label>
+      </div>
+
+      <div>
+        <label for="discountCode">Rabattkod (valfritt)</label><br>
+        <input type="text" id="discountCode" placeholder="Ange rabattkod">
+      </div>
+
+        <div class="payment-options" id="paymentOption">
           <h3>Välj betalsätt</h3>
 
           <label for="invoiceRadio" class="payment-option">
@@ -111,10 +130,33 @@
             <span>Kort</span>
           </label>
 
+          <div id="invoiceFields" class="hidden error">
+            <label for="ssn">Personnummer:</label><br>
+            <input type="text" id="ssn" placeholder="ÅÅMMDD-XXXX">
+            <span class="hidden error">Fel: Ange ett giltigt svenskt personnummer (ÅÅMMDD-XXXX)</span>
+          </div>
+
+          <div id="cardFields" class="hidden">
+            <label>Kortnummer: <br>
+              <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX">
+            </label><br>
+
+            <label>Giltigt t.o.m (MM/ÅÅ): <br>
+              <input type="text" placeholder="XX/XX">
+            </label><br>
+
+            <label>
+              CVC: <br>
+              <input type="text" placeholder="XXX">
+            </label>
+          </div>
+
           <p id="paymentMessage" class="payment-warning" style="display: none;"></p>
         </div>
 
         <button id="orderBtn" disabled>Beställ</button>
+        <div id="orderSummary" class="hidden"></div>
+
       </form>
 
     <footer>footer</footer>
